@@ -10,7 +10,7 @@
 :root[data-theme="dark"]{--bg:#121a14;--card:#1b261e;--tx:#e8efe9;--mu:#9db0a1;--ac:#6fbf7d;--ac2:#22332a;--bd:#2f4234;--er:#f2b8b5}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:720px;margin:0 auto;padding:16px}
+.w{max-width:740px;margin:0 auto;padding:16px}
 header{text-align:center;padding:8px 0}.hero{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.18)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
 h2{font-size:1.05rem;margin:0 0 10px}
@@ -21,15 +21,20 @@ label{display:block;font-size:.88rem;margin:10px 0 4px;color:var(--mu)}
 input[type=text],input[type=email],input[type=tel],input[type=password],select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}
 .chk{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--tx);font-size:1rem}.chk input{width:20px;height:20px}
 .sum{display:flex;justify-content:space-between;padding:4px 0}.tot{border-top:1px dashed var(--bd);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.15rem}
-.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 1rem inherit;cursor:pointer;text-decoration:none}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:600 .95rem inherit;cursor:pointer;text-decoration:none}
+.btn.sm{padding:6px 10px;font-size:.8rem;border-radius:7px}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 :root:not([data-theme="light"]) .btn{color:#10200f}.btn.sec{background:var(--ac2);color:var(--ac);border:1px solid var(--bd)}
 .qr{text-align:center}.qr img{max-width:260px;width:100%;border-radius:10px;border:1px solid var(--bd)}
 .er{color:var(--er);font-size:.9rem;margin-top:8px;min-height:1em}.hide{display:none}.mu{color:var(--mu);font-size:.88rem}
 .rc{border:2px solid var(--ac);border-radius:12px;padding:16px}.rc h3{margin:0 0 4px;text-align:center;font-family:Georgia,serif}
 .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.95rem}.row span:first-child{color:var(--mu)}.row span:last-child{text-align:right;word-break:break-word}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.4px}
+.badge.ok{background:#1f5a2b;color:#fff}.badge.pend{background:#fff3cd;color:#7a5200}
+.venue{margin-top:12px;padding:10px 12px;background:var(--ac2);border-left:4px solid var(--ac);border-radius:6px;font-size:.86rem}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.82rem;white-space:nowrap}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font-size:.88rem}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.top-bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
 .hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}
 @media print{body{background:#fff;color:#000}.card{border:0;padding:0}.np{display:none!important}}
 </style>
@@ -39,7 +44,27 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
   <header>
     <img class="hero" alt="49th Annual Conference of Orissa Botanical Society and National Conference on Sustainable Development of Biodiversity in Odisha and its Prospects, 20th–21st December 2026. Organized by Department of Botany, Christ College, Kataka, in collaboration with Orissa Botanical Society." src="/hero.jpg">
     <h1 class="sr">49th Annual Conference of Orissa Botanical Society &amp; National Conference – Registration</h1>
+    <div class="top-bar np">
+      <button type="button" class="btn sec" id="openLookup">Check Status / Download Final Receipt</button>
+    </div>
   </header>
+
+  <!-- User Status Lookup & Final Receipt -->
+  <div id="lookupBox" class="hide np">
+    <div class="card">
+      <h2>Check Status &amp; Download Final Receipt</h2>
+      <p class="mu">Already registered? Enter your Receipt No. (or UTR) and registered 10-digit phone number.</p>
+      <label for="lkQ">Receipt No. or UPI Transaction ID (UTR)</label>
+      <input type="text" id="lkQ" placeholder="e.g. OBS49-261202-C73EFA or 123456789012">
+      <label for="lkPh">Registered 10-digit Phone Number</label>
+      <input type="tel" id="lkPh" inputmode="numeric" maxlength="15">
+      <div class="er" id="lkEr" role="alert"></div>
+      <p style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="lkGo">Check Status</button>
+        <button type="button" class="btn sec" id="lkClose">Back to Registration</button>
+      </p>
+    </div>
+  </div>
 
   <div id="s1" class="np">
     <div class="card">
@@ -54,7 +79,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
       <input type="text" id="hp_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="nm">Full name</label><input type="text" id="nm" autocomplete="name" maxlength="120">
       <label for="cl">College / University</label><input type="text" id="cl" maxlength="180">
-      <label for="em">Email (receipt will be sent here)</label><input type="email" id="em" autocomplete="email" maxlength="120">
+      <label for="em">Email (receipt &amp; confirmation will be sent here)</label><input type="email" id="em" autocomplete="email" maxlength="120">
       <label for="ph">Phone number (10-digit mobile)</label><input type="tel" id="ph" autocomplete="tel" inputmode="numeric" maxlength="15">
       <div id="stu" class="hide">
         <label for="loc">Coming from</label>
@@ -89,12 +114,13 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
       <p class="np" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn" id="pr">Print / Save as PDF</button>
         <button type="button" class="btn sec" id="dl">Download receipt</button>
+        <button type="button" class="btn sec" id="backHome">New Registration</button>
       </p>
       <p class="mu np" id="note"></p>
     </div>
   </div>
 
-  <!-- Organizer Login & Dashboard (Server-Authenticated) -->
+  <!-- Organizer Login & Dashboard -->
   <div id="admLogin" class="hide np">
     <div class="card">
       <h2>Organizer Login</h2>
@@ -107,7 +133,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
 
   <div id="adm" class="hide np">
     <div class="card">
-      <h2>Organizer View – Registrations</h2>
+      <h2>Organizer View – Registrations &amp; Approvals</h2>
       <p class="mu" id="stat"></p>
       <p style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn" id="xlsx">Download Excel (.xlsx – 3 Sheets)</button>
@@ -140,10 +166,10 @@ let cat = null, rec = null, adminToken = "", adminData = null, activeTab = "Dele
 
 const CLOSE = Date.parse("2026-12-22T00:00:00+05:30");
 if (Date.now() >= CLOSE) {
-  ["s1", "s2", "s3"].forEach(i => $(i).classList.add("hide"));
+  ["s1", "s2"].forEach(i => $(i).classList.add("hide"));
   const c = document.createElement("div");
   c.className = "card";
-  c.innerHTML = "<h2>Registration is closed</h2><p>Online registration for the 49th Annual Conference of OBS &amp; National Seminar has ended. For any query, please contact ccbotany2026@gmail.com.</p>";
+  c.innerHTML = "<h2>Registration is closed</h2><p>Online registration for the 49th Annual Conference of OBS &amp; National Seminar has ended. Already registered participants can still download their final receipt above.</p>";
   document.querySelector(".w header").after(c);
 }
 
@@ -198,6 +224,7 @@ $("copyUpi").onclick = async () => {
 };
 
 function receiptHTML(r) {
+  const isConfirmed = String(r.status || "").toLowerCase().startsWith("confirmed");
   const rows = [
     ["Receipt no.", r.id],
     ["Date (IST)", r.date],
@@ -211,10 +238,30 @@ function receiptHTML(r) {
     rows.push(["Coming from", r.location], ["Accommodation", r.accommodation ? "Yes (₹100)" : "No"]);
   }
   rows.push(["UPI transaction ID", r.utr], ["Amount paid", inr(r.amount)]);
-  return '<h3>Registration Receipt</h3>' +
-    '<p class="mu" style="text-align:center;margin:0 0 10px">49th Annual Conference of OBS &amp; National Seminar · 20–21 Dec 2026<br>Department of Botany, Christ College, Kataka</p>' +
+  rows.push(["Status", isConfirmed ? r.status : "Pending Verification"]);
+
+  const title = isConfirmed ? "Final Registration Receipt" : "Provisional Registration Receipt";
+  const badge = isConfirmed
+    ? '<p style="text-align:center;margin:6px 0 10px"><span class="badge ok">✓ PAYMENT VERIFIED &amp; CONFIRMED</span></p>'
+    : '<p style="text-align:center;margin:6px 0 10px"><span class="badge pend">PENDING VERIFICATION</span></p>';
+
+  return `<h3>${title}</h3>` +
+    '<p class="mu" style="text-align:center;margin:0 0 8px">49th Annual Conference of OBS &amp; National Seminar · 20–21 Dec 2026<br>Department of Botany, Christ College, Kataka</p>' +
+    badge +
     rows.map(x => '<div class="row"><span>' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>').join("") +
-    '<p class="mu" style="margin-bottom:0">Payment status: pending verification by the organizers.</p>';
+    '<div class="venue"><b>Venue:</b> Department of Botany, Christ College, Kataka (Cuttack – 753008, Odisha)<br><b>Dates:</b> 20th–21st December, 2026</div>' +
+    `<p class="mu" style="margin-bottom:0">${isConfirmed ? "Your payment is verified. Please present this receipt at the registration desk." : "Payment status: pending verification by the organizers. Use 'Check Status / Download Final Receipt' after approval."}</p>`;
+}
+
+function showReceiptView(r, noteText) {
+  rec = r;
+  $("s1").classList.add("hide");
+  $("s2").classList.add("hide");
+  $("lookupBox").classList.add("hide");
+  $("s3").classList.remove("hide");
+  $("rc").innerHTML = receiptHTML(r);
+  $("note").textContent = noteText;
+  window.scrollTo(0, 0);
 }
 
 $("go").onclick = async () => {
@@ -259,19 +306,59 @@ $("go").onclick = async () => {
       return;
     }
 
-    rec = data.receipt;
-    $("s1").classList.add("hide");
-    $("s2").classList.add("hide");
-    $("s3").classList.remove("hide");
-    $("rc").innerHTML = receiptHTML(rec);
-    $("note").textContent = data.emailSent
-      ? "Your registration has been saved and a copy of this receipt has been emailed to " + rec.email + "."
-      : "Your registration has been saved. Please print or download this receipt for your records.";
-    window.scrollTo(0, 0);
+    const note = data.emailSent
+      ? "Your registration has been saved and a provisional receipt has been emailed to " + data.receipt.email + ". Once verified, you will receive a Final Confirmation Email with venue details."
+      : "Your registration has been saved. Please keep your Receipt No. (" + data.receipt.id + ") to download your Final Confirmed Receipt after verification.";
+    showReceiptView(data.receipt, note);
   } catch (e) {
     er.textContent = "Network error. Please check your internet connection and try again.";
     $("go").disabled = false;
     $("go").textContent = "Submit & get receipt";
+  }
+};
+
+// Check Status / Download Final Receipt
+$("openLookup").onclick = () => {
+  $("s1").classList.add("hide");
+  $("s2").classList.add("hide");
+  $("s3").classList.add("hide");
+  $("lookupBox").classList.remove("hide");
+  $("lookupBox").scrollIntoView({ behavior: "smooth" });
+};
+$("lkClose").onclick = () => {
+  $("lookupBox").classList.add("hide");
+  if (Date.now() < CLOSE) $("s1").classList.remove("hide");
+};
+$("backHome").onclick = () => location.reload();
+
+$("lkGo").onclick = async () => {
+  const er = $("lkEr"); er.textContent = "";
+  const q = $("lkQ").value.trim();
+  const ph = $("lkPh").value.replace(/\D/g, "").slice(-10);
+  if (!q || ph.length !== 10) return er.textContent = "Enter your Receipt No. (or UTR) and 10-digit phone number.";
+
+  $("lkGo").disabled = true;
+  $("lkGo").textContent = "Checking…";
+  try {
+    const res = await fetch("/api/receipt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q, phone: ph })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      er.textContent = data.error || "Registration not found.";
+      return;
+    }
+    const note = data.confirmed
+      ? "Payment verified! You can now print or download your Final Confirmed Receipt."
+      : "Your payment is still pending verification by the organizers. Please check back later.";
+    showReceiptView(data.receipt, note);
+  } catch {
+    er.textContent = "Network error. Please try again.";
+  } finally {
+    $("lkGo").disabled = false;
+    $("lkGo").textContent = "Check Status";
   }
 };
 
@@ -280,7 +367,7 @@ $("pr").onclick = () => window.print();
 $("dl").onclick = () => {
   if (!rec) return;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(rec.id)} Receipt</title>
-<style>body{font:15px/1.5 system-ui,sans-serif;max-width:600px;margin:24px auto;padding:16px;color:#1d2a1f}.rc{border:2px solid #1f5a2b;border-radius:12px;padding:18px}h3{margin:0 0 6px;text-align:center;font-family:Georgia,serif;color:#1f5a2b}.mu{color:#44574a;font-size:13px}.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d5e2ce}.row span:first-child{color:#44574a}.row span:last-child{text-align:right;font-weight:600}</style>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:600px;margin:24px auto;padding:16px;color:#1d2a1f}.rc{border:2px solid #1f5a2b;border-radius:12px;padding:18px}h3{margin:0 0 6px;text-align:center;font-family:Georgia,serif;color:#1f5a2b}.mu{color:#44574a;font-size:13px}.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d5e2ce}.row span:first-child{color:#44574a}.row span:last-child{text-align:right;font-weight:600}.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}.badge.ok{background:#1f5a2b;color:#fff}.badge.pend{background:#fff3cd;color:#7a5200}.venue{margin-top:12px;padding:10px 12px;background:#eef5eb;border-left:4px solid #1f5a2b;border-radius:6px;font-size:13px}</style>
 </head><body><div class="rc">${receiptHTML(rec)}</div></body></html>`;
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -333,17 +420,70 @@ function renderAdminTabs() {
   });
 }
 
+async function approveRow(id, btn) {
+  if (!confirm(`Approve payment for ${id} and send Confirmation Email with venue details?`)) return;
+  btn.disabled = true;
+  btn.textContent = "Approving…";
+  try {
+    const res = await fetch("/api/approve", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminToken
+      },
+      body: JSON.stringify({ id })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || "Approval failed.");
+      btn.disabled = false;
+      btn.textContent = "Approve";
+      return;
+    }
+    alert(data.emailSent
+      ? `Approved ${id}! Confirmation email with venue details sent.`
+      : `Approved ${id} in Google Sheets! (Note: Email was not sent—check SMTP_USER and SMTP_PASS in Vercel.)`);
+    await loadAdmin();
+  } catch {
+    alert("Network error while approving.");
+    btn.disabled = false;
+    btn.textContent = "Approve";
+  }
+}
+
 function renderAdminTable() {
   const rows = (adminData && adminData.byCategory[activeTab]) || [];
-  const H = ["Receipt", "Date", "Name", "College", "Email", "Phone", "From", "Accom.", "UTR", "Amount"];
+  const H = ["Action", "Status", "Receipt", "Date", "Name", "College", "Email", "Phone", "From", "Accom.", "UTR", "Amount"];
   const tb = $("tb"); tb.textContent = "";
-  const tr = (arr, tag) => {
-    const r = document.createElement("tr");
-    arr.forEach(x => { const c = document.createElement(tag); c.textContent = x; r.append(c); });
-    tb.append(r);
-  };
-  tr(H, "th");
-  rows.forEach(r => tr([r.id, r.date, r.name, r.college, r.email, r.phone, r.location || "-", r.accommodation ? "Yes" : "No", r.utr, inr(r.amount)], "td"));
+
+  const hTr = document.createElement("tr");
+  H.forEach(x => { const th = document.createElement("th"); th.textContent = x; hTr.append(th); });
+  tb.append(hTr);
+
+  rows.forEach(r => {
+    const tr = document.createElement("tr");
+    const isConfirmed = String(r.status || "").toLowerCase().startsWith("confirmed");
+
+    // Action cell
+    const actTd = document.createElement("td");
+    if (isConfirmed) {
+      actTd.textContent = "✓ Verified";
+      actTd.style.color = "var(--ac)";
+      actTd.style.fontWeight = "600";
+    } else {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn sm";
+      btn.textContent = "Approve";
+      btn.onclick = () => approveRow(r.id, btn);
+      actTd.append(btn);
+    }
+    tr.append(actTd);
+
+    const vals = [r.status, r.id, r.date, r.name, r.college, r.email, r.phone, r.location || "-", r.accommodation ? "Yes" : "No", r.utr, inr(r.amount)];
+    vals.forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); });
+    tb.append(tr);
+  });
 }
 
 $("admGo").onclick = async () => {

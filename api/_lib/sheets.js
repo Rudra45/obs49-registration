@@ -16,10 +16,6 @@ const HEADERS = [
   "Status"
 ];
 
-/**
- * Prevents Excel/Google Sheets CSV/Formula Injection
- * by prefixing cells starting with =, +, -, @, tab, or CR with a single quote.
- */
 function safeCell(val) {
   const s = String(val ?? "").trim();
   if (/^[=+\-@\t\r]/.test(s)) {
@@ -37,7 +33,7 @@ function getSheetsClient() {
     throw new Error("Missing Google Sheets environment variables (GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY).");
   }
 
-  const key = rawKey.replace(/\\n/g, "\n");
+  const key = rawKey.replace(/^["']|["']$/g, "").replace(/\\n/g, "\n");
   const auth = new google.auth.JWT({
     email,
     key,
@@ -50,9 +46,6 @@ function getSheetsClient() {
   };
 }
 
-/**
- * Ensures the 3 category tabs (Delegate, Research Scholar, Student Delegate) exist with headers.
- */
 async function ensureCategoryTabs(sheets, sheetId) {
   const meta = await sheets.spreadsheets.get({
     spreadsheetId: sheetId,
@@ -72,7 +65,6 @@ async function ensureCategoryTabs(sheets, sheetId) {
     });
   }
 
-  // Ensure header row is present in each category tab
   for (const tab of CATEGORIES) {
     const res = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
@@ -90,9 +82,6 @@ async function ensureCategoryTabs(sheets, sheetId) {
   }
 }
 
-/**
- * Reads all rows from all 3 category tabs.
- */
 async function getAllRegistrations() {
   const { sheets, sheetId } = getSheetsClient();
   await ensureCategoryTabs(sheets, sheetId);
@@ -113,33 +102,31 @@ async function getAllRegistrations() {
   (res.data.valueRanges || []).forEach((vr, idx) => {
     const cat = CATEGORIES[idx];
     const rows = vr.values || [];
-    for (const r of rows) {
-      if (!r || !r[0]) continue;
+    rows.forEach((r, i) => {
+      if (!r || !r[0]) return;
       const item = {
-        id: r[0] || "",
-        date: r[1] || "",
-        name: r[2] || "",
-        college: r[3] || "",
-        email: r[4] || "",
-        phone: r[5] || "",
-        category: r[6] || cat,
-        location: r[7] || "",
+        rowNumber: i + 2, // 1-indexed sheet row (row 1 is header)
+        id: String(r[0] || "").replace(/^'/, ""),
+        date: String(r[1] || "").replace(/^'/, ""),
+        name: String(r[2] || "").replace(/^'/, ""),
+        college: String(r[3] || "").replace(/^'/, ""),
+        email: String(r[4] || "").replace(/^'/, ""),
+        phone: String(r[5] || "").replace(/^'/, ""),
+        category: String(r[6] || cat).replace(/^'/, ""),
+        location: String(r[7] || "").replace(/^'/, ""),
         accommodation: r[8] === "Yes",
-        utr: r[9] || "",
+        utr: String(r[9] || "").replace(/^'/, ""),
         amount: Number(r[10]) || 0,
-        status: r[11] || "Pending Verification"
+        status: String(r[11] || "Pending Verification").replace(/^'/, "")
       };
       byCategory[cat].push(item);
       all.push(item);
-    }
+    });
   });
 
   return { byCategory, all };
 }
 
-/**
- * Checks if a UTR already exists in any of the 3 tabs.
- */
 async function utrExists(utr) {
   const { sheets, sheetId } = getSheetsClient();
   await ensureCategoryTabs(sheets, sheetId);
@@ -161,9 +148,6 @@ async function utrExists(utr) {
   return false;
 }
 
-/**
- * Appends a sanitized registration record to its category tab.
- */
 async function appendRegistration(rec) {
   const { sheets, sheetId } = getSheetsClient();
   await ensureCategoryTabs(sheets, sheetId);
@@ -192,11 +176,22 @@ async function appendRegistration(rec) {
   });
 }
 
+async function updateRegistrationStatus(category, rowNumber, newStatus) {
+  const { sheets, sheetId } = getSheetsClient();
+  await sheets.spreadsheets.values.update({
+    spreadsheetId: sheetId,
+    range: `'${category}'!L${rowNumber}`,
+    valueInputOption: "RAW",
+    requestBody: { values: [[safeCell(newStatus)]] }
+  });
+}
+
 module.exports = {
   CATEGORIES,
   HEADERS,
   safeCell,
   getAllRegistrations,
   utrExists,
-  appendRegistration
+  appendRegistration,
+  updateRegistrationStatus
 };
