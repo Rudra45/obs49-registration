@@ -1,0 +1,14 @@
+{
+  "name": "obs49-conference-registration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "49th OBS Annual Conference Registration with Google Sheets, 3-sheet Excel Export, and Email Receipts on Vercel",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "googleapis": "^144.0.0",
+    "nodemailer": "^6.9.16"
+  }
+}

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>49th OBS Annual Conference – Registration</title>
+<style>
+:root{--bg:#becfb2;--card:#fff;--tx:#1d2a1f;--mu:#44574a;--ac:#1f5a2b;--ac2:#dfeadb;--bd:#a9bf9b;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--card:#1b261e;--tx:#e8efe9;--mu:#9db0a1;--ac:#6fbf7d;--ac2:#22332a;--bd:#2f4234;--er:#f2b8b5}}
+:root[data-theme="dark"]{--bg:#121a14;--card:#1b261e;--tx:#e8efe9;--mu:#9db0a1;--ac:#6fbf7d;--ac2:#22332a;--bd:#2f4234;--er:#f2b8b5}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+header{text-align:center;padding:8px 0}.hero{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.18)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+h2{font-size:1.05rem;margin:0 0 10px}
+.cats{display:grid;gap:10px}
+.cat{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;background:var(--card);color:var(--tx);font:inherit;text-align:left;width:100%}
+.cat.on{border-color:var(--ac);background:var(--ac2)}.cat b{font-size:1.1rem;color:var(--ac)}
+label{display:block;font-size:.88rem;margin:10px 0 4px;color:var(--mu)}
+input[type=text],input[type=email],input[type=tel],input[type=password],select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--tx);font-size:1rem}.chk input{width:20px;height:20px}
+.sum{display:flex;justify-content:space-between;padding:4px 0}.tot{border-top:1px dashed var(--bd);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.15rem}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 1rem inherit;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+:root:not([data-theme="light"]) .btn{color:#10200f}.btn.sec{background:var(--ac2);color:var(--ac);border:1px solid var(--bd)}
+.qr{text-align:center}.qr img{max-width:260px;width:100%;border-radius:10px;border:1px solid var(--bd)}
+.er{color:var(--er);font-size:.9rem;margin-top:8px;min-height:1em}.hide{display:none}.mu{color:var(--mu);font-size:.88rem}
+.rc{border:2px solid var(--ac);border-radius:12px;padding:16px}.rc h3{margin:0 0 4px;text-align:center;font-family:Georgia,serif}
+.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.95rem}.row span:first-child{color:var(--mu)}.row span:last-child{text-align:right;word-break:break-word}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.82rem;white-space:nowrap}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font-size:.88rem}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+@media print{body{background:#fff;color:#000}.card{border:0;padding:0}.np{display:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <img class="hero" alt="49th Annual Conference of Orissa Botanical Society and National Conference on Sustainable Development of Biodiversity in Odisha and its Prospects, 20th–21st December 2026. Organized by Department of Botany, Christ College, Kataka, in collaboration with Orissa Botanical Society." src="/hero.jpg">
+    <h1 class="sr">49th Annual Conference of Orissa Botanical Society &amp; National Conference – Registration</h1>
+  </header>
+
+  <div id="s1" class="np">
+    <div class="card">
+      <h2>1. Select your category</h2>
+      <div class="cats" id="cats"></div>
+    </div>
+  </div>
+
+  <div id="s2" class="hide np">
+    <div class="card">
+      <h2>2. Your details</h2>
+      <input type="text" id="hp_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="nm">Full name</label><input type="text" id="nm" autocomplete="name" maxlength="120">
+      <label for="cl">College / University</label><input type="text" id="cl" maxlength="180">
+      <label for="em">Email (receipt will be sent here)</label><input type="email" id="em" autocomplete="email" maxlength="120">
+      <label for="ph">Phone number (10-digit mobile)</label><input type="tel" id="ph" autocomplete="tel" inputmode="numeric" maxlength="15">
+      <div id="stu" class="hide">
+        <label for="loc">Coming from</label>
+        <select id="loc"><option value="">Select…</option><option>Inside Cuttack</option><option>Outside Cuttack</option></select>
+        <label class="chk"><input type="checkbox" id="acc"> I need accommodation (₹100)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Amount to pay</h2>
+      <div id="sum"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Pay by UPI</h2>
+      <div class="qr">
+        <img id="qr" src="/qr.png" alt="Canara Bank UPI QR code">
+        <p class="mu">UPI ID: <b>botanydept1christclg@canara</b><br>Scan with any UPI app and pay the exact amount above.</p>
+        <p><button type="button" class="btn sec" id="copyUpi">Copy UPI ID</button> <a class="btn sec" id="upi" href="#">Open UPI app</a></p>
+      </div>
+      <label for="utr">UPI Transaction ID / UTR (12-digit reference after paying)</label>
+      <input type="text" id="utr" autocomplete="off" maxlength="25" placeholder="e.g. 633512345678">
+      <div class="er" id="er" role="alert"></div>
+      <p><button type="button" class="btn" id="go">Submit &amp; get receipt</button></p>
+      <p class="mu">Your registration is confirmed after the organizers verify the payment.</p>
+    </div>
+  </div>
+
+  <div id="s3" class="hide">
+    <div class="card">
+      <div class="rc" id="rc"></div>
+      <p class="np" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="pr">Print / Save as PDF</button>
+        <button type="button" class="btn sec" id="dl">Download receipt</button>
+      </p>
+      <p class="mu np" id="note"></p>
+    </div>
+  </div>
+
+  <!-- Organizer Login & Dashboard (Server-Authenticated) -->
+  <div id="admLogin" class="hide np">
+    <div class="card">
+      <h2>Organizer Login</h2>
+      <label for="admPass">Admin Password</label>
+      <input type="password" id="admPass" autocomplete="current-password">
+      <div class="er" id="admEr" role="alert"></div>
+      <p><button type="button" class="btn" id="admGo">Sign in</button></p>
+    </div>
+  </div>
+
+  <div id="adm" class="hide np">
+    <div class="card">
+      <h2>Organizer View – Registrations</h2>
+      <p class="mu" id="stat"></p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="xlsx">Download Excel (.xlsx – 3 Sheets)</button>
+        <button type="button" class="btn sec" id="refresh">Refresh</button>
+        <button type="button" class="btn sec" id="logout">Sign out</button>
+      </p>
+      <div class="tabs" id="admTabs"></div>
+      <div class="tw"><table id="tb"></table></div>
+    </div>
+  </div>
+
+  <p class="mu np" style="text-align:center">
+    Contact: Mr. Sovan Panda, Organising Secretary · 9437269541 · ccbotany2026@gmail.com<br>
+    <a href="#admin" id="admLink" style="color:var(--mu);font-size:.8rem">Organizer Portal</a>
+  </p>
+</div>
+
+<script>
+const UPI = "botanydept1christclg@canara", ACC = 100;
+const CATS = [
+  { k: "Delegate", f: 800 },
+  { k: "Research Scholar", f: 500 },
+  { k: "Student Delegate", f: 400 }
+];
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let cat = null, rec = null, adminToken = "", adminData = null, activeTab = "Delegate";
+
+const CLOSE = Date.parse("2026-12-22T00:00:00+05:30");
+if (Date.now() >= CLOSE) {
+  ["s1", "s2", "s3"].forEach(i => $(i).classList.add("hide"));
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = "<h2>Registration is closed</h2><p>Online registration for the 49th Annual Conference of OBS &amp; National Seminar has ended. For any query, please contact ccbotany2026@gmail.com.</p>";
+  document.querySelector(".w header").after(c);
+}
+
+const total = () => cat ? cat.f + (cat.k === "Student Delegate" && $("acc").checked ? ACC : 0) : 0;
+
+CATS.forEach(c => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "cat";
+  const s = document.createElement("span"); s.textContent = c.k;
+  const p = document.createElement("b"); p.textContent = inr(c.f);
+  b.append(s, p);
+  b.onclick = () => {
+    cat = c;
+    [...$("cats").children].forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $("s2").classList.remove("hide");
+    $("stu").classList.toggle("hide", c.k !== "Student Delegate");
+    upd();
+    $("s2").scrollIntoView({ behavior: "smooth" });
+  };
+  $("cats").append(b);
+});
+
+function upd() {
+  if (!cat) return;
+  const t = total(), h = $("sum");
+  h.textContent = "";
+  const add = (a, b, isTot) => {
+    const d = document.createElement("div");
+    d.className = "sum" + (isTot ? " tot" : "");
+    const x = document.createElement("span"); x.textContent = a;
+    const y = document.createElement("span"); y.textContent = b;
+    d.append(x, y);
+    h.append(d);
+  };
+  add(cat.k + " registration", inr(cat.f));
+  if (t > cat.f) add("Accommodation", inr(ACC));
+  add("Total payable", inr(t), true);
+  $("upi").href = "upi://pay?pa=" + UPI + "&pn=" + encodeURIComponent("Dept of Botany Christ College") + "&am=" + t + "&cu=INR&tn=" + encodeURIComponent("OBS49 " + cat.k);
+}
+$("acc").onchange = upd;
+
+$("copyUpi").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(UPI);
+    $("copyUpi").textContent = "Copied!";
+    setTimeout(() => $("copyUpi").textContent = "Copy UPI ID", 2000);
+  } catch {
+    prompt("Copy UPI ID:", UPI);
+  }
+};
+
+function receiptHTML(r) {
+  const rows = [
+    ["Receipt no.", r.id],
+    ["Date (IST)", r.date],
+    ["Name", r.name],
+    ["College / University", r.college],
+    ["Email", r.email],
+    ["Phone", r.phone],
+    ["Category", r.category]
+  ];
+  if (r.category === "Student Delegate") {
+    rows.push(["Coming from", r.location], ["Accommodation", r.accommodation ? "Yes (₹100)" : "No"]);
+  }
+  rows.push(["UPI transaction ID", r.utr], ["Amount paid", inr(r.amount)]);
+  return '<h3>Registration Receipt</h3>' +
+    '<p class="mu" style="text-align:center;margin:0 0 10px">49th Annual Conference of OBS &amp; National Seminar · 20–21 Dec 2026<br>Department of Botany, Christ College, Kataka</p>' +
+    rows.map(x => '<div class="row"><span>' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>').join("") +
+    '<p class="mu" style="margin-bottom:0">Payment status: pending verification by the organizers.</p>';
+}
+
+$("go").onclick = async () => {
+  const er = $("er"); er.textContent = "";
+  const v = i => $(i).value.trim();
+  const ph = v("ph").replace(/\D/g, "").slice(-10);
+  const utr = v("utr").replace(/\s+/g, "").toUpperCase();
+
+  if (!cat) return er.textContent = "Please select a category.";
+  if (v("nm").length < 3) return er.textContent = "Please enter your full name.";
+  if (v("cl").length < 2) return er.textContent = "Please enter your college / university.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("em"))) return er.textContent = "Please enter a valid email address.";
+  if (!/^[6-9]\d{9}$/.test(ph)) return er.textContent = "Please enter a valid 10-digit mobile number.";
+  const stu = cat.k === "Student Delegate";
+  if (stu && !v("loc")) return er.textContent = "Please select whether you are from inside or outside Cuttack.";
+  if (!/^[A-Z0-9]{10,25}$/.test(utr)) return er.textContent = "Please enter a valid UPI Transaction ID / UTR (10–25 alphanumeric characters).";
+
+  $("go").disabled = true;
+  $("go").textContent = "Submitting…";
+
+  try {
+    const res = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        website: $("hp_web").value,
+        category: cat.k,
+        name: v("nm"),
+        college: v("cl"),
+        email: v("em"),
+        phone: ph,
+        location: stu ? v("loc") : "",
+        accommodation: stu && $("acc").checked,
+        utr
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      er.textContent = data.error || "Could not submit registration.";
+      $("go").disabled = false;
+      $("go").textContent = "Submit & get receipt";
+      return;
+    }
+
+    rec = data.receipt;
+    $("s1").classList.add("hide");
+    $("s2").classList.add("hide");
+    $("s3").classList.remove("hide");
+    $("rc").innerHTML = receiptHTML(rec);
+    $("note").textContent = data.emailSent
+      ? "Your registration has been saved and a copy of this receipt has been emailed to " + rec.email + "."
+      : "Your registration has been saved. Please print or download this receipt for your records.";
+    window.scrollTo(0, 0);
+  } catch (e) {
+    er.textContent = "Network error. Please check your internet connection and try again.";
+    $("go").disabled = false;
+    $("go").textContent = "Submit & get receipt";
+  }
+};
+
+$("pr").onclick = () => window.print();
+
+$("dl").onclick = () => {
+  if (!rec) return;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(rec.id)} Receipt</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:600px;margin:24px auto;padding:16px;color:#1d2a1f}.rc{border:2px solid #1f5a2b;border-radius:12px;padding:18px}h3{margin:0 0 6px;text-align:center;font-family:Georgia,serif;color:#1f5a2b}.mu{color:#44574a;font-size:13px}.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d5e2ce}.row span:first-child{color:#44574a}.row span:last-child{text-align:right;font-weight:600}</style>
+</head><body><div class="rc">${receiptHTML(rec)}</div></body></html>`;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = rec.id + "-receipt.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+// Organizer Portal Logic
+function openAdminLogin() {
+  $("admLogin").classList.remove("hide");
+  $("admLogin").scrollIntoView({ behavior: "smooth" });
+}
+$("admLink").onclick = e => { e.preventDefault(); openAdminLogin(); };
+if (location.hash === "#admin") openAdminLogin();
+
+async function loadAdmin() {
+  $("admEr").textContent = "";
+  const res = await fetch("/api/export?format=json", {
+    headers: { "Authorization": "Bearer " + adminToken }
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    $("admEr").textContent = data.error || "Sign in failed.";
+    return false;
+  }
+  adminData = data;
+  $("admLogin").classList.add("hide");
+  $("adm").classList.remove("hide");
+  $("stat").textContent =
+    `${data.counts.total} total registrations (${data.counts["Delegate"]} Delegates · ${data.counts["Research Scholar"]} Research Scholars · ${data.counts["Student Delegate"]} Student Delegates) · Total ${inr(data.totalAmount)}`;
+  renderAdminTabs();
+  renderAdminTable();
+  return true;
+}
+
+function renderAdminTabs() {
+  const el = $("admTabs"); el.textContent = "";
+  ["Delegate", "Research Scholar", "Student Delegate"].forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (activeTab === k ? " on" : "");
+    b.textContent = `${k} (${adminData.counts[k]})`;
+    b.onclick = () => { activeTab = k; renderAdminTabs(); renderAdminTable(); };
+    el.append(b);
+  });
+}
+
+function renderAdminTable() {
+  const rows = (adminData && adminData.byCategory[activeTab]) || [];
+  const H = ["Receipt", "Date", "Name", "College", "Email", "Phone", "From", "Accom.", "UTR", "Amount"];
+  const tb = $("tb"); tb.textContent = "";
+  const tr = (arr, tag) => {
+    const r = document.createElement("tr");
+    arr.forEach(x => { const c = document.createElement(tag); c.textContent = x; r.append(c); });
+    tb.append(r);
+  };
+  tr(H, "th");
+  rows.forEach(r => tr([r.id, r.date, r.name, r.college, r.email, r.phone, r.location || "-", r.accommodation ? "Yes" : "No", r.utr, inr(r.amount)], "td"));
+}
+
+$("admGo").onclick = async () => {
+  adminToken = $("admPass").value;
+  if (!adminToken) return $("admEr").textContent = "Enter admin password.";
+  await loadAdmin();
+};
+
+$("refresh").onclick = () => loadAdmin();
+$("logout").onclick = () => {
+  adminToken = ""; adminData = null; $("admPass").value = "";
+  $("adm").classList.add("hide");
+};
+
+$("xlsx").onclick = async () => {
+  $("xlsx").disabled = true;
+  $("xlsx").textContent = "Generating Excel…";
+  try {
+    const res = await fetch("/api/export?format=xlsx", {
+      headers: { "Authorization": "Bearer " + adminToken }
+    });
+    if (!res.ok) throw new Error("Export failed");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "OBS49-Registrations.xlsx";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    alert("Failed to download Excel file.");
+  } finally {
+    $("xlsx").disabled = false;
+    $("xlsx").textContent = "Download Excel (.xlsx – 3 Sheets)";
+  }
+};
+</script>
+</body>
+</html>
