@@ -10,7 +10,6 @@ const HEADERS = [
   "Phone",
   "Category",
   "Coming From",
-  "Accommodation",
   "UTR / Transaction ID",
   "Amount (INR)",
   "Status"
@@ -68,13 +67,13 @@ async function ensureCategoryTabs(sheets, sheetId) {
   for (const tab of CATEGORIES) {
     const res = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
-      range: `'${tab}'!A1:L1`
+      range: `'${tab}'!A1:K1`
     });
     const firstRow = res.data.values && res.data.values[0];
     if (!firstRow || firstRow.length === 0) {
       await sheets.spreadsheets.values.update({
         spreadsheetId: sheetId,
-        range: `'${tab}'!A1:L1`,
+        range: `'${tab}'!A1:K1`,
         valueInputOption: "RAW",
         requestBody: { values: [HEADERS] }
       });
@@ -86,7 +85,7 @@ async function getAllRegistrations() {
   const { sheets, sheetId } = getSheetsClient();
   await ensureCategoryTabs(sheets, sheetId);
 
-  const ranges = CATEGORIES.map(tab => `'${tab}'!A2:L`);
+  const ranges = CATEGORIES.map(tab => `'${tab}'!A2:K`);
   const res = await sheets.spreadsheets.values.batchGet({
     spreadsheetId: sheetId,
     ranges
@@ -105,7 +104,7 @@ async function getAllRegistrations() {
     rows.forEach((r, i) => {
       if (!r || !r[0]) return;
       const item = {
-        rowNumber: i + 2, // 1-indexed sheet row (row 1 is header)
+        rowNumber: i + 2,
         id: String(r[0] || "").replace(/^'/, ""),
         date: String(r[1] || "").replace(/^'/, ""),
         name: String(r[2] || "").replace(/^'/, ""),
@@ -114,10 +113,9 @@ async function getAllRegistrations() {
         phone: String(r[5] || "").replace(/^'/, ""),
         category: String(r[6] || cat).replace(/^'/, ""),
         location: String(r[7] || "").replace(/^'/, ""),
-        accommodation: r[8] === "Yes",
-        utr: String(r[9] || "").replace(/^'/, ""),
-        amount: Number(r[10]) || 0,
-        status: String(r[11] || "Pending Verification").replace(/^'/, "")
+        utr: String(r[8] || "").replace(/^'/, ""),
+        amount: Number(r[9]) || 0,
+        status: String(r[10] || "Pending Verification").replace(/^'/, "")
       };
       byCategory[cat].push(item);
       all.push(item);
@@ -131,7 +129,7 @@ async function utrExists(utr) {
   const { sheets, sheetId } = getSheetsClient();
   await ensureCategoryTabs(sheets, sheetId);
 
-  const ranges = CATEGORIES.map(tab => `'${tab}'!J2:J`);
+  const ranges = CATEGORIES.map(tab => `'${tab}'!I2:I`);
   const res = await sheets.spreadsheets.values.batchGet({
     spreadsheetId: sheetId,
     ranges
@@ -161,7 +159,6 @@ async function appendRegistration(rec) {
     safeCell(rec.phone),
     safeCell(rec.category),
     safeCell(rec.location || ""),
-    rec.accommodation ? "Yes" : "No",
     safeCell(rec.utr),
     rec.amount,
     "Pending Verification"
@@ -169,7 +166,7 @@ async function appendRegistration(rec) {
 
   await sheets.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: `'${rec.category}'!A:L`,
+    range: `'${rec.category}'!A:K`,
     valueInputOption: "RAW",
     insertDataOption: "INSERT_ROWS",
     requestBody: { values: [row] }
@@ -180,7 +177,7 @@ async function updateRegistrationStatus(category, rowNumber, newStatus) {
   const { sheets, sheetId } = getSheetsClient();
   await sheets.spreadsheets.values.update({
     spreadsheetId: sheetId,
-    range: `'${category}'!L${rowNumber}`,
+    range: `'${category}'!K${rowNumber}`,
     valueInputOption: "RAW",
     requestBody: { values: [[safeCell(newStatus)]] }
   });

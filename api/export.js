@@ -50,7 +50,6 @@ module.exports = async function handler(req, res) {
       wb.creator = "49th OBS Annual Conference";
       wb.created = new Date();
 
-      // 1. Summary Sheet
       const sumWs = wb.addWorksheet("Summary", { views: [{ state: "frozen", ySplit: 1 }] });
       sumWs.columns = [
         { header: "Category", key: "cat", width: 24 },
@@ -74,8 +73,7 @@ module.exports = async function handler(req, res) {
       totalRow.font = { bold: true };
       sumWs.getColumn("amount").numFmt = '"₹"#,##0';
 
-      // 2. Three Separated Category Sheets
-      const colWidths = [22, 20, 26, 30, 28, 15, 20, 18, 16, 24, 15, 22];
+      const colWidths = [22, 20, 26, 30, 28, 15, 20, 18, 24, 15, 22];
 
       for (const cat of CATEGORIES) {
         const ws = wb.addWorksheet(cat, { views: [{ state: "frozen", ySplit: 1 }] });
@@ -97,7 +95,6 @@ module.exports = async function handler(req, res) {
             r.phone,
             r.category,
             r.location || "",
-            r.accommodation ? "Yes" : "No",
             r.utr,
             r.amount,
             r.status
@@ -107,8 +104,8 @@ module.exports = async function handler(req, res) {
           }
         });
 
-        ws.getColumn(11).numFmt = '"₹"#,##0';
-        ws.autoFilter = { from: "A1", to: "L1" };
+        ws.getColumn(10).numFmt = '"₹"#,##0';
+        ws.autoFilter = { from: "A1", to: "K1" };
       }
 
       const buffer = await wb.xlsx.writeBuffer();

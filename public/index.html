@@ -19,7 +19,6 @@ h2{font-size:1.05rem;margin:0 0 10px}
 .cat.on{border-color:var(--ac);background:var(--ac2)}.cat b{font-size:1.1rem;color:var(--ac)}
 label{display:block;font-size:.88rem;margin:10px 0 4px;color:var(--mu)}
 input[type=text],input[type=email],input[type=tel],input[type=password],select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}
-.chk{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--tx);font-size:1rem}.chk input{width:20px;height:20px}
 .sum{display:flex;justify-content:space-between;padding:4px 0}.tot{border-top:1px dashed var(--bd);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.15rem}
 .btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:600 .95rem inherit;cursor:pointer;text-decoration:none}
 .btn.sm{padding:6px 10px;font-size:.8rem;border-radius:7px}
@@ -84,7 +83,6 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
       <div id="stu" class="hide">
         <label for="loc">Coming from</label>
         <select id="loc"><option value="">Select…</option><option>Inside Cuttack</option><option>Outside Cuttack</option></select>
-        <label class="chk"><input type="checkbox" id="acc"> I need accommodation (₹100)</label>
       </div>
     </div>
 
@@ -152,7 +150,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
 </div>
 
 <script>
-const UPI = "botanydept1christclg@canara", ACC = 100;
+const UPI = "botanydept1christclg@canara";
 const CATS = [
   { k: "Delegate", f: 800 },
   { k: "Research Scholar", f: 500 },
@@ -173,7 +171,7 @@ if (Date.now() >= CLOSE) {
   document.querySelector(".w header").after(c);
 }
 
-const total = () => cat ? cat.f + (cat.k === "Student Delegate" && $("acc").checked ? ACC : 0) : 0;
+const total = () => cat ? cat.f : 0;
 
 CATS.forEach(c => {
   const b = document.createElement("button");
@@ -207,11 +205,9 @@ function upd() {
     h.append(d);
   };
   add(cat.k + " registration", inr(cat.f));
-  if (t > cat.f) add("Accommodation", inr(ACC));
   add("Total payable", inr(t), true);
   $("upi").href = "upi://pay?pa=" + UPI + "&pn=" + encodeURIComponent("Dept of Botany Christ College") + "&am=" + t + "&cu=INR&tn=" + encodeURIComponent("OBS49 " + cat.k);
 }
-$("acc").onchange = upd;
 
 $("copyUpi").onclick = async () => {
   try {
@@ -235,7 +231,7 @@ function receiptHTML(r) {
     ["Category", r.category]
   ];
   if (r.category === "Student Delegate") {
-    rows.push(["Coming from", r.location], ["Accommodation", r.accommodation ? "Yes (₹100)" : "No"]);
+    rows.push(["Coming from", r.location]);
   }
   rows.push(["UPI transaction ID", r.utr], ["Amount paid", inr(r.amount)]);
   rows.push(["Status", isConfirmed ? r.status : "Pending Verification"]);
@@ -294,7 +290,6 @@ $("go").onclick = async () => {
         email: v("em"),
         phone: ph,
         location: stu ? v("loc") : "",
-        accommodation: stu && $("acc").checked,
         utr
       })
     });
@@ -453,7 +448,7 @@ async function approveRow(id, btn) {
 
 function renderAdminTable() {
   const rows = (adminData && adminData.byCategory[activeTab]) || [];
-  const H = ["Action", "Status", "Receipt", "Date", "Name", "College", "Email", "Phone", "From", "Accom.", "UTR", "Amount"];
+  const H = ["Action", "Status", "Receipt", "Date", "Name", "College", "Email", "Phone", "From", "UTR", "Amount"];
   const tb = $("tb"); tb.textContent = "";
 
   const hTr = document.createElement("tr");
@@ -464,7 +459,6 @@ function renderAdminTable() {
     const tr = document.createElement("tr");
     const isConfirmed = String(r.status || "").toLowerCase().startsWith("confirmed");
 
-    // Action cell
     const actTd = document.createElement("td");
     if (isConfirmed) {
       actTd.textContent = "✓ Verified";
@@ -480,7 +474,7 @@ function renderAdminTable() {
     }
     tr.append(actTd);
 
-    const vals = [r.status, r.id, r.date, r.name, r.college, r.email, r.phone, r.location || "-", r.accommodation ? "Yes" : "No", r.utr, inr(r.amount)];
+    const vals = [r.status, r.id, r.date, r.name, r.college, r.email, r.phone, r.location || "-", r.utr, inr(r.amount)];
     vals.forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); });
     tb.append(tr);
   });
