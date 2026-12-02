@@ -32,6 +32,7 @@ function buildReceiptEmailHTML(rec, isConfirmed) {
   ];
   if (rec.category === "Student Delegate") {
     rows.push(["Coming From", rec.location]);
+    rows.push(["Accommodation", rec.accommodation ? "Yes (₹100)" : "No"]);
   }
   rows.push(["UPI Transaction ID / UTR", rec.utr]);
   rows.push(["Amount Paid", "₹" + Number(rec.amount || 0).toLocaleString("en-IN")]);

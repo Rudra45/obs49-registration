@@ -8,6 +8,7 @@ const FEES = {
   "Research Scholar": 500,
   "Student Delegate": 400
 };
+const ACC_FEE = 100;
 const VALID_LOCATIONS = new Set(["Inside Cuttack", "Outside Cuttack"]);
 
 const rateMap = new Map();
@@ -56,6 +57,7 @@ module.exports = async function handler(req, res) {
     const email = String(body.email || "").trim().toLowerCase();
     const phone = String(body.phone || "").replace(/\D/g, "").slice(-10);
     const location = String(body.location || "").trim();
+    const accommodation = Boolean(body.accommodation);
     const utr = String(body.utr || "").replace(/\s+/g, "").toUpperCase();
 
     if (!Object.prototype.hasOwnProperty.call(FEES, category)) {
@@ -88,7 +90,8 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const amount = FEES[category];
+    const finalAccommodation = isStudent && accommodation;
+    const amount = FEES[category] + (finalAccommodation ? ACC_FEE : 0);
 
     const now = new Date();
     const datePart = now.toISOString().slice(2, 10).replace(/-/g, "");
@@ -104,6 +107,7 @@ module.exports = async function handler(req, res) {
       phone,
       category,
       location: isStudent ? location : "",
+      accommodation: finalAccommodation,
       utr,
       amount,
       status: "Pending Verification"
