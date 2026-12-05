@@ -98,7 +98,7 @@ input[type=text],input[type=email],input[type=tel],input[type=password],select{w
       <div class="qr">
         <img id="qr" src="/qr.png" alt="Canara Bank UPI QR code">
         <p class="mu">UPI ID: <b>botanydept1christclg@canara</b><br>Scan with any UPI app and pay the exact amount above.</p>
-        <p><button type="button" class="btn sec" id="copyUpi">Copy UPI ID</button> <a class="btn sec" id="upi" href="#">Open UPI app</a></p>
+        <p><button type="button" class="btn sec" id="copyUpi">Copy UPI ID</button></p>
       </div>
       <label for="utr">UPI Transaction ID / UTR (12-digit reference after paying)</label>
       <input type="text" id="utr" autocomplete="off" maxlength="25" placeholder="e.g. 633512345678">
@@ -209,7 +209,6 @@ function upd() {
   add(cat.k + " registration", inr(cat.f));
   if (t > cat.f) add("Accommodation", inr(ACC));
   add("Total payable", inr(t), true);
-  $("upi").href = "upi://pay?pa=" + UPI + "&pn=" + encodeURIComponent("Dept of Botany Christ College") + "&am=" + t + "&cu=INR&tn=" + encodeURIComponent("OBS49 " + cat.k);
 }
 $("acc").onchange = upd;
 
